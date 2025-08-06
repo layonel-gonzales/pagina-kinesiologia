@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+# Prevent indexing of documentation and configuration files
+Disallow: /CONFIGURACION_EMAIL.md
+Disallow: /README.md
+Disallow: /MEJORAS_VISUALES.md
+Disallow: /SEGURIDAD_WEB.md
+Disallow: /*.md$
+
+# Prevent indexing of configuration files
+Disallow: /.htaccess
+Disallow: /robots.txt
+
+# Allow important pages
+Allow: /index.html
+Allow: /sobre-mi.html
+Allow: /tratamientos.html
+Allow: /contacto.html
+
+# Sitemap (create when site is live)
+# Sitemap: https://tudominio.com/sitemap.xml

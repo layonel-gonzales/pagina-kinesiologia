@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de Errores</title>
+    <style>
+        body {
+            font-family: monospace;
+            margin: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .console {
+            background: #000;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #333;
+        }
+        .error {
+            color: #ff6b6b;
+            margin: 5px 0;
+        }
+        .warning {
+            color: #ffd93d;
+            margin: 5px 0;
+        }
+        .info {
+            color: #6bcf7f;
+            margin: 5px 0;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Diagnóstico de Errores del Sitio</h1>
+    
+    <button class="btn" onclick="runDiagnostics()">🔧 Ejecutar Diagnósticos</button>
+    <button class="btn" onclick="clearLogs()">🧹 Limpiar Logs</button>
+    
+    <div class="console" id="console">
+        <div class="info">Haz clic en "Ejecutar Diagnósticos" para comenzar...</div>
+    </div>
+
+    <script>
+        const consoleDiv = document.getElementById('console');
+        
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            consoleDiv.appendChild(div);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+        
+        function clearLogs() {
+            consoleDiv.innerHTML = '<div class="info">Logs limpiados...</div>';
+        }
+        
+        async function runDiagnostics() {
+            clearLogs();
+            log('Iniciando diagnósticos completos...', 'info');
+            
+            // 1. Verificar Service Worker
+            log('=== VERIFICANDO SERVICE WORKER ===', 'info');
+            if ('serviceWorker' in navigator) {
+                try {
+                    const registrations = await navigator.serviceWorker.getRegistrations();
+                    log(`Service Workers registrados: ${registrations.length}`, 'info');
+                    
+                    for (const reg of registrations) {
+                        log(`SW Estado: ${reg.active ? reg.active.state : 'No activo'}`, 'info');
+                        log(`SW Scope: ${reg.scope}`, 'info');
+                    }
+                } catch (error) {
+                    log(`Error verificando SW: ${error.message}`, 'error');
+                }
+            } else {
+                log('Service Worker no soportado', 'warning');
+            }
+            
+            // 2. Verificar Caché
+            log('=== VERIFICANDO CACHÉ ===', 'info');
+            if ('caches' in window) {
+                try {
+                    const cacheNames = await caches.keys();
+                    log(`Cachés encontrados: ${cacheNames.length}`, 'info');
+                    
+                    for (const cacheName of cacheNames) {
+                        const cache = await caches.open(cacheName);
+                        const keys = await cache.keys();
+                        log(`Caché "${cacheName}": ${keys.length} archivos`, 'info');
+                    }
+                } catch (error) {
+                    log(`Error verificando caché: ${error.message}`, 'error');
+                }
+            }
+            
+            // 3. Verificar recursos
+            log('=== VERIFICANDO RECURSOS ===', 'info');
+            const resources = [
+                'assets/js/bootstrap.bundle.min.js',
+                'security.js',
+                'pwa.js',
+                'assets/css/bootstrap.min.css',
+                'assets/css/bootstrap-icons.css',
+                'style.css',
+                'ux-enhancements.css',
+                'favicon.svg',
+                'manifest.json'
+            ];
+            
+            for (const resource of resources) {
+                try {
+                    const response = await fetch(resource, { method: 'HEAD' });
+                    if (response.ok) {
+                        log(`✅ ${resource} - OK (${response.status})`, 'info');
+                    } else {
+                        log(`❌ ${resource} - ERROR (${response.status})`, 'error');
+                    }
+                } catch (error) {
+                    log(`❌ ${resource} - FETCH ERROR: ${error.message}`, 'error');
+                }
+            }
+            
+            // 4. Verificar variables globales
+            log('=== VERIFICANDO VARIABLES GLOBALES ===', 'info');
+            const globals = ['bootstrap', 'PWAManager'];
+            for (const global of globals) {
+                if (window[global]) {
+                    log(`✅ ${global} está disponible`, 'info');
+                } else {
+                    log(`❌ ${global} NO está disponible`, 'error');
+                }
+            }
+            
+            // 5. Verificar elementos DOM críticos
+            log('=== VERIFICANDO DOM ===', 'info');
+            const elements = ['#navbarNav', '.navbar-toggler', '#backToTop'];
+            for (const selector of elements) {
+                const element = document.querySelector(selector);
+                if (element) {
+                    log(`✅ Elemento "${selector}" encontrado`, 'info');
+                } else {
+                    log(`⚠️ Elemento "${selector}" no encontrado (puede ser normal)`, 'warning');
+                }
+            }
+            
+            log('=== DIAGNÓSTICOS COMPLETADOS ===', 'info');
+        }
+        
+        // Capturar errores de JavaScript
+        window.addEventListener('error', (event) => {
+            log(`ERROR JS: ${event.error ? event.error.message : event.message}`, 'error');
+            log(`Archivo: ${event.filename}:${event.lineno}:${event.colno}`, 'error');
+        });
+        
+        // Capturar errores de recursos
+        window.addEventListener('error', (event) => {
+            if (event.target !== window) {
+                log(`ERROR RECURSO: ${event.target.src || event.target.href}`, 'error');
+            }
+        }, true);
+        
+        // Auto-ejecutar diagnósticos al cargar
+        window.addEventListener('load', () => {
+            setTimeout(runDiagnostics, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,698 @@
+/* ========================================== */
+/* ESTILOS PERSONALIZADOS PARA KINESIÓLOGO  */
+/* ========================================== */
+
+/* Importar fuentes profesionales de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@300;400;700&display=swap');
+
+/* Variables CSS para consistencia */
+:root {
+    /* Colores principales - Paleta médica profesional */
+    --primary-color: #2c5aa0;      /* Azul médico confiable */
+    --primary-light: #4a7bc8;     /* Azul claro */
+    --primary-dark: #1e3f73;      /* Azul oscuro */
+    --secondary-color: #6c757d;    /* Gris neutro */
+    --success-color: #28a745;      /* Verde salud */
+    --warning-color: #f8b500;      /* Naranja cálido (más profesional que amarillo) */
+    --danger-color: #dc3545;       /* Rojo de alerta */
+    --info-color: #17a2b8;         /* Azul información */
+    --light-color: #f8f9fa;        /* Gris muy claro */
+    --dark-color: #2c3e50;         /* Azul oscuro para texto */
+    --white-color: #ffffff;        /* Blanco puro */
+    
+    /* Colores de fondo */
+    --bg-light: #f7f9fc;           /* Fondo claro con tinte azul */
+    --bg-white: #ffffff;           /* Fondo blanco */
+    --bg-gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    
+    /* Tipografía */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-secondary: 'Merriweather', Georgia, serif;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --line-height-base: 1.6;
+    --line-height-sm: 1.4;
+    
+    /* Espaciado */
+    --border-radius: 12px;
+    --border-radius-sm: 8px;
+    --border-radius-lg: 16px;
+    
+    /* Sombras mejoradas */
+    --shadow-sm: 0 2px 4px rgba(44, 90, 160, 0.1);
+    --shadow: 0 4px 6px rgba(44, 90, 160, 0.12);
+    --shadow-lg: 0 8px 25px rgba(44, 90, 160, 0.15);
+    --shadow-xl: 0 12px 40px rgba(44, 90, 160, 0.18);
+}
+
+/* ========== ESTILOS GLOBALES ========== */
+body {
+    padding-top: 76px; /* Compensar navbar fija */
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--dark-color);
+    background-color: var(--bg-white);
+    font-weight: 400;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Mejora de la legibilidad del texto */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== TIPOGRAFÍA MEJORADA ========== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-primary);
+    color: var(--dark-color);
+    font-weight: 700;
+    line-height: var(--line-height-sm);
+    margin-bottom: 1rem;
+}
+
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+    font-family: var(--font-primary);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.lead {
+    font-size: var(--font-size-lg);
+    font-weight: 400;
+    line-height: var(--line-height-base);
+    color: var(--secondary-color);
+}
+
+/* Textos con serif para citas o contenido especial */
+.text-serif {
+    font-family: var(--font-secondary);
+}
+
+/* ========== BARRA DE NAVEGACIÓN ========== */
+.navbar {
+    background: var(--bg-gradient) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    transition: transform 0.3s ease;
+    color: var(--white-color) !important;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem !important;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--warning-color) !important;
+    transform: translateY(-1px);
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--warning-color) !important;
+    font-weight: 600;
+}
+
+.navbar-nav .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 2px;
+    background-color: var(--warning-color);
+    border-radius: 2px;
+}
+
+/* ========== SECCIÓN HÉROE ========== */
+.hero-section {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.08)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.4;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-section h1 {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    color: var(--white-color);
+    font-weight: 800;
+}
+
+.hero-section h2 {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+.hero-section .lead {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--font-size-lg);
+    font-weight: 400;
+}
+
+.hero-section .btn {
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    background-color: var(--warning-color);
+    border-color: var(--warning-color);
+    color: var(--dark-color);
+}
+
+.hero-section .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl);
+    background-color: #e6a200;
+    border-color: #e6a200;
+}
+
+/* ========== CARDS DE TRATAMIENTOS ========== */
+.treatment-card {
+    transition: all 0.3s ease;
+    border: none;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    background: var(--white-color);
+}
+
+.treatment-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.treatment-card .card-img-top {
+    transition: transform 0.3s ease;
+    height: 250px;
+    object-fit: cover;
+}
+
+.treatment-card:hover .card-img-top {
+    transform: scale(1.03);
+}
+
+.treatment-card .card-title {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.treatment-card .card-text {
+    color: var(--secondary-color);
+    line-height: var(--line-height-base);
+}
+
+.treatment-card .btn {
+    transition: all 0.3s ease;
+    border-radius: var(--border-radius-sm);
+    font-weight: 500;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.treatment-card .btn:hover {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    transform: translateX(5px);
+    box-shadow: var(--shadow);
+}
+
+/* ========== SECCIONES MEJORADAS ========== */
+section {
+    padding: 5rem 0;
+}
+
+.bg-light {
+    background-color: var(--bg-light) !important;
+}
+
+/* Títulos de secciones mejorados */
+.section-title {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.section-subtitle {
+    color: var(--secondary-color);
+    font-size: var(--font-size-lg);
+    font-weight: 400;
+    margin-bottom: 3rem;
+}
+
+/* ========== FORMULARIOS MEJORADOS ========== */
+.form-control {
+    border-radius: var(--border-radius-sm);
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    padding: 0.75rem 1rem;
+    background-color: var(--white-color);
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(44, 90, 160, 0.15);
+    transform: translateY(-1px);
+    background-color: var(--white-color);
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.form-select {
+    border-radius: var(--border-radius-sm);
+    border: 2px solid #e9ecef;
+    font-family: var(--font-primary);
+}
+
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(44, 90, 160, 0.15);
+}
+
+/* ========== BOTONES MEJORADOS ========== */
+.btn {
+    font-family: var(--font-primary);
+    font-weight: 500;
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s ease;
+    padding: 0.75rem 1.5rem;
+    font-size: var(--font-size-base);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+    border-color: var(--warning-color);
+    color: var(--dark-color);
+    font-weight: 600;
+}
+
+.btn-warning:hover {
+    background-color: #e6a200;
+    border-color: #e6a200;
+    color: var(--dark-color);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    background-color: transparent;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+/* ========== PIE DE PÁGINA MEJORADO ========== */
+footer {
+    background: linear-gradient(135deg, var(--dark-color) 0%, #34495e 100%) !important;
+    color: var(--white-color);
+}
+
+footer h5 {
+    color: var(--white-color);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+footer p, footer li {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: var(--line-height-base);
+}
+
+footer a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+footer a:hover {
+    color: var(--warning-color) !important;
+    transform: scale(1.05);
+}
+
+footer .bi {
+    transition: all 0.3s ease;
+}
+
+footer a:hover .bi {
+    transform: scale(1.1);
+}
+
+/* ========== ICONOS MEJORADOS ========== */
+.bi {
+    vertical-align: -0.125em;
+}
+
+/* Iconos de contacto especiales */
+.contact-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--bg-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--white-color);
+    font-size: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.contact-icon:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ========== CARDS DE INFORMACIÓN ========== */
+.contact-info-card {
+    background: var(--white-color);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(44, 90, 160, 0.1);
+}
+
+.contact-info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+/* ========== CERTIFICACIONES ========== */
+.certification-item {
+    background: var(--white-color);
+    border-left: 4px solid var(--primary-color);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.certification-item:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow);
+    border-left-width: 6px;
+}
+
+.certification-item h5 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* ========== TRATAMIENTOS DETALLADOS ========== */
+.treatment-detail-card {
+    border: none;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.treatment-detail-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.treatment-detail-card .card-header {
+    background: var(--bg-gradient);
+    color: var(--white-color);
+    border: none;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.treatment-detail-card .card-header i {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.treatment-detail-card .card-header h5 {
+    color: var(--white-color);
+    font-weight: 600;
+    margin: 0;
+}
+
+/* ========== ANIMACIONES MEJORADAS ========== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+/* ========== UTILIDADES RESPONSIVAS MEJORADAS ========== */
+@media (max-width: 768px) {
+    body {
+        font-size: 0.95rem;
+    }
+    
+    .hero-section {
+        text-align: center;
+        padding: 2rem 0;
+        min-height: 90vh;
+    }
+    
+    .hero-section h1 {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .hero-section h2 {
+        font-size: 1.3rem;
+    }
+    
+    .hero-section .lead {
+        font-size: 1rem;
+    }
+    
+    section {
+        padding: 3rem 0;
+    }
+    
+    .treatment-card:hover {
+        transform: none;
+    }
+    
+    .navbar-brand {
+        font-size: 1.3rem;
+    }
+    
+    .contact-info-card {
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .certification-item {
+        padding: 1rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+    
+    .hero-section h2 {
+        font-size: 1.1rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+    
+    .contact-info-card {
+        padding: 1rem;
+    }
+    
+    .treatment-detail-card .card-header {
+        padding: 1rem;
+    }
+    
+    .btn-lg {
+        padding: 0.7rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* ========== MEJORAS DE ACCESIBILIDAD ========== */
+/* Mejorar contraste para enlaces */
+a {
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* Focus states mejorados */
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+    outline: 3px solid rgba(44, 90, 160, 0.3);
+    outline-offset: 2px;
+}
+
+/* Texto seleccionado */
+::selection {
+    background-color: rgba(44, 90, 160, 0.2);
+    color: var(--dark-color);
+}
+
+::-moz-selection {
+    background-color: rgba(44, 90, 160, 0.2);
+    color: var(--dark-color);
+}
+
+/* ========== SCROLLBAR PERSONALIZADO MEJORADO ========== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* ========== UTILIDADES ADICIONALES ========== */
+.text-primary-custom {
+    color: var(--primary-color) !important;
+}
+
+.bg-primary-custom {
+    background-color: var(--primary-color) !important;
+}
+
+.border-primary-custom {
+    border-color: var(--primary-color) !important;
+}
+
+.shadow-custom {
+    box-shadow: var(--shadow) !important;
+}
+
+.shadow-lg-custom {
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.rounded-custom {
+    border-radius: var(--border-radius) !important;
+}
+
+/* ========== ESPACIADO PERSONALIZADO ========== */
+.py-6 {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+}
+
+.mb-6 {
+    margin-bottom: 4rem !important;
+}
+
+.mt-6 {
+    margin-top: 4rem !important;
+}

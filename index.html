@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Diego Martínez - Kinesiólogo Profesional</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#0d6efd">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Dr. Martínez">
+    <meta name="msapplication-TileImage" content="assets/images/icon-144.png">
+    <meta name="msapplication-TileColor" content="#0d6efd">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" sizes="72x72" href="assets/images/icon-72.png">
+    <link rel="apple-touch-icon" sizes="96x96" href="assets/images/icon-96.png">
+    <link rel="apple-touch-icon" sizes="128x128" href="assets/images/icon-128.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="assets/images/icon-144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="assets/images/icon-152.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/images/icon-192.png">
+    <link rel="apple-touch-icon" sizes="384x384" href="assets/images/icon-384.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="assets/images/icon-512.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/icon-16.png">
+    
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' data: cdn.jsdelivr.net fonts.gstatic.com; img-src 'self' data: images.unsplash.com;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    
+    <!-- Google Fonts -->
+    <link href="assets/fonts/fonts.css" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="assets/css/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="style.css" rel="stylesheet">
+    <!-- UX Enhancements CSS -->
+    <link href="ux-enhancements.css" rel="stylesheet">
+</head>
+<body>
+    <!-- ========== BARRA DE NAVEGACIÓN ========== -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-heart-pulse me-2"></i>Dr. Diego Martínez
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sobre-mi.html">Sobre Mí</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tratamientos.html">Tratamientos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacto.html">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== SECCIÓN HÉROE ========== -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold text-white mb-4">
+                        Dr. Diego Martínez
+                    </h1>
+                    <h2 class="h3 text-light mb-4">Kinesiólogo Profesional</h2>
+                    <p class="lead text-light mb-4">
+                        Especialista en rehabilitación física y terapia manual. 
+                        Más de 10 años de experiencia ayudando a pacientes a recuperar 
+                        su movilidad y calidad de vida.
+                    </p>
+                    <a href="contacto.html" class="btn btn-warning btn-lg px-4 py-3">
+                        <i class="bi bi-calendar-check me-2"></i>Agenda tu Consulta
+                    </a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Dr. Diego Martínez - Kinesiólogo" 
+                         class="img-fluid rounded-3 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN SOBRE MÍ ========== -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 text-center mb-4">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" 
+                         alt="Dr. Diego Martínez" 
+                         class="rounded-circle img-fluid shadow">
+                </div>
+                <div class="col-lg-8">
+                    <h2 class="h1 mb-4 section-title">Sobre Mí</h2>
+                    <p class="lead mb-4">
+                        Soy Diego Martínez, kinesiólogo titulado con más de una década de experiencia 
+                        en el campo de la rehabilitación física y terapia manual.
+                    </p>
+                    <p class="mb-4">
+                        Mi enfoque se centra en brindar un tratamiento personalizado y integral, 
+                        combinando técnicas tradicionales con las últimas innovaciones en kinesiología. 
+                        Creo firmemente que cada paciente es único y merece un plan de tratamiento 
+                        adaptado específicamente a sus necesidades.
+                    </p>
+                    <p class="mb-4">
+                        Mi filosofía de trabajo se basa en la educación del paciente, la prevención 
+                        de lesiones y el trabajo en equipo para lograr una recuperación óptima y duradera.
+                    </p>
+                    <a href="sobre-mi.html" class="btn btn-primary">
+                        <i class="bi bi-person-circle me-2"></i>Conoce más sobre mí
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TRATAMIENTOS POPULARES ========== -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="h1 mb-3 section-title">Tratamientos Populares</h2>
+                <p class="lead section-subtitle">Servicios especializados para tu recuperación y bienestar</p>
+            </div>
+            <div class="row g-4">
+                <!-- Tratamiento 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm treatment-card">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                             class="card-img-top" 
+                             alt="Kinesioterapia Respiratoria">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Kinesioterapia Respiratoria</h5>
+                            <p class="card-text flex-grow-1">
+                                Técnicas especializadas para mejorar la función pulmonar y respiratoria. 
+                                Ideal para pacientes con problemas respiratorios crónicos o en recuperación.
+                            </p>
+                            <a href="tratamientos.html" class="btn btn-outline-primary mt-auto">
+                                <i class="bi bi-arrow-right me-2"></i>Saber Más
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tratamiento 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm treatment-card">
+                        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                             class="card-img-top" 
+                             alt="Terapia Manual">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Terapia Manual</h5>
+                            <p class="card-text flex-grow-1">
+                                Técnicas manuales especializadas para el tratamiento de dolores musculares, 
+                                articulares y mejora de la movilidad corporal.
+                            </p>
+                            <a href="tratamientos.html" class="btn btn-outline-primary mt-auto">
+                                <i class="bi bi-arrow-right me-2"></i>Saber Más
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tratamiento 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm treatment-card">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                             class="card-img-top" 
+                             alt="Rehabilitación Deportiva">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Rehabilitación Deportiva</h5>
+                            <p class="card-text flex-grow-1">
+                                Programas especializados para atletas y deportistas. Recuperación de lesiones 
+                                y mejora del rendimiento físico.
+                            </p>
+                            <a href="tratamientos.html" class="btn btn-outline-primary mt-auto">
+                                <i class="bi bi-arrow-right me-2"></i>Saber Más
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="mb-3">
+                        <i class="bi bi-heart-pulse me-2"></i>Dr. Diego Martínez
+                    </h5>
+                    <p>Kinesiólogo profesional dedicado a tu bienestar y recuperación.</p>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="mb-3">Información de Contacto</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="bi bi-geo-alt-fill me-2"></i>
+                            Av. Principal 123, Centro, Ciudad
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-telephone-fill me-2"></i>
+                            +56 9 1234 5678
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-envelope-fill me-2"></i>
+                            <span class="email-protected">contacto@diegomartinez.cl</span>
+                        </li>
+                        <li class="mb-2">
+                            <a href="politica-privacidad.html" class="text-light text-decoration-none">
+                                <i class="bi bi-shield-check me-2"></i>Política de Privacidad
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="mb-3">Síguenos</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light">
+                            <i class="bi bi-facebook fs-4"></i>
+                        </a>
+                        <a href="#" class="text-light">
+                            <i class="bi bi-instagram fs-4"></i>
+                        </a>
+                        <a href="#" class="text-light">
+                            <i class="bi bi-linkedin fs-4"></i>
+                        </a>
+                        <a href="#" class="text-light">
+                            <i class="bi bi-whatsapp fs-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 Dr. Diego Martínez. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/56912345678?text=Hola,%20me%20gustaría%20consultar%20sobre%20sus%20servicios%20de%20kinesiología" 
+       class="whatsapp-float" 
+       target="_blank"
+       rel="noopener"
+       aria-label="Contactar por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Botón "Volver Arriba" -->
+    <button id="backToTop" class="btn btn-primary back-to-top" aria-label="Volver arriba">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Modal de Instalación PWA -->
+    <div class="modal fade" id="installModal" tabindex="-1" aria-labelledby="installModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="installModalLabel">
+                        <i class="bi bi-download me-2"></i>Instalar App
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-phone text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <p>¿Quieres instalar nuestra app para acceso rápido y funcionalidad offline?</p>
+                    <div class="d-grid gap-2">
+                        <button id="installButton" class="btn btn-primary">
+                            <i class="bi bi-download me-2"></i>Instalar
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                            Ahora no
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast para actualizaciones -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="updateToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="bi bi-arrow-clockwise text-primary me-2"></i>
+                <strong class="me-auto">Actualización disponible</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+            </div>
+            <div class="toast-body">
+                Una nueva versión está disponible.
+                <div class="mt-2 pt-2 border-top">
+                    <button type="button" class="btn btn-primary btn-sm" id="refreshButton">
+                        Actualizar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <!-- Security JS -->
+    <script src="security.js"></script>
+    <!-- PWA y UX Scripts -->
+    <script src="pwa.js"></script>
+</body>
+</html>

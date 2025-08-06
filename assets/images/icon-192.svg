@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+    <defs>
+        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#0d6efd;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#198754;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+    <rect width="192" height="192" fill="url(#grad)" rx="19.2"/>
+    <g transform="translate(28.8, 28.8)">
+        <!-- Corazón con pulso -->
+        <path d="M67.2 48 C38.4 19.2 9.6 48 67.2 96 C124.8 48 96 19.2 67.2 48 Z" 
+              fill="white" opacity="0.9"/>
+        <!-- Cruz médica -->
+        <rect x="61.44" y="28.8" width="11.52" height="57.6" fill="white"/>
+        <rect x="44.16" y="46.08" width="46.08" height="11.52" fill="white"/>
+    </g>
+    <!-- Texto DM -->
+    <text x="96" y="163.2" text-anchor="middle" 
+          font-family="Arial, sans-serif" font-size="23.04" font-weight="bold" fill="white">
+        DM
+    </text>
+</svg>
